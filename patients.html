@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bemorlar ro'yxati</title>
+    <style>
+        table {
+            width: 60%;
+            margin: 40px auto;
+            border-collapse: collapse;
+            font-family: Arial;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+
+        .waiting {
+            background-color: yellow;
+        }
+
+        .done {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Bemorlar ro'yxati</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ism</th>
+            <th>Yosh</th>
+            <th>Holat</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in patients %}
+        <tr class="{% if p.status == 'Qabul kutmoqda' %}waiting{% else %}done{% endif %}">
+            <td>{{ p.name }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
